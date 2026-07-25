@@ -1,13 +1,13 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {useAuthStore} from './stores/auth'
-import {RealtimeContext, type RealtimeEvent, type RealtimeStatus} from './realtimeContext'
+import {useAuthStore} from '../stores/auth'
+import {RealtimeContext, type RealtimeEvent, type RealtimeStatus} from '../contexts/realtimeContext'
 
-function websocketUrl(token: string) {
+function buildWebsocketUrl(token: string) {
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
   return `${protocol}//${window.location.host}/ws/events/?token=${encodeURIComponent(token)}`
 }
 
-function closeSocket(socket: WebSocket) {
+function terminateSocket(socket: WebSocket) {
   if (socket.readyState === WebSocket.CONNECTING) {
     socket.onopen = () => socket.close()
     socket.onmessage = null
@@ -32,7 +32,7 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   const reconnectAttemptRef = useRef(0)
   const shouldReconnectRef = useRef(false)
 
-  const sendJson = useCallback((payload: unknown) => {
+  const sendJsonPayload = useCallback((payload: unknown) => {
     const socket = socketRef.current
     if (socket?.readyState === WebSocket.OPEN) {
       socket.send(JSON.stringify(payload))
@@ -40,15 +40,15 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const sendCommentSubscription = useCallback((type: 'comments.subscribe' | 'comments.unsubscribe', contentType: string, objectId: string) => {
-    sendJson({ type, content_type: contentType, object_id: objectId })
-  }, [sendJson])
+    sendJsonPayload({ type, content_type: contentType, object_id: objectId })
+  }, [sendJsonPayload])
 
   useEffect(() => {
     if (!token) {
       shouldReconnectRef.current = false
       const socket = socketRef.current
       socketRef.current = null
-      if (socket) closeSocket(socket)
+      if (socket) terminateSocket(socket)
       return
     }
 
@@ -61,10 +61,10 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    const connect = () => {
+    const connectWebSocket = () => {
       clearReconnectTimer()
       setStatus('connecting')
-      const socket = new WebSocket(websocketUrl(token))
+      const socket = new WebSocket(buildWebsocketUrl(token))
       socketRef.current = socket
 
       socket.onopen = () => {
@@ -102,7 +102,7 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
         const attempt = reconnectAttemptRef.current + 1
         reconnectAttemptRef.current = attempt
         const delay = Math.min(30000, 1000 * 2 ** Math.min(attempt, 5))
-        reconnectTimerRef.current = window.setTimeout(connect, delay)
+        reconnectTimerRef.current = window.setTimeout(connectWebSocket, delay)
       }
 
       socket.onerror = () => {
@@ -111,14 +111,14 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    reconnectTimerRef.current = window.setTimeout(connect, 0)
+    reconnectTimerRef.current = window.setTimeout(connectWebSocket, 0)
 
     return () => {
       shouldReconnectRef.current = false
       clearReconnectTimer()
       const socket = socketRef.current
       socketRef.current = null
-      if (socket) closeSocket(socket)
+      if (socket) terminateSocket(socket)
     }
   }, [sendCommentSubscription, token])
 
@@ -151,7 +151,7 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [sendCommentSubscription])
 
-  const value = useMemo(() => ({
+  const contextValue = useMemo(() => ({
     status,
     reconnectToken,
     subscribe,
@@ -159,7 +159,7 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
   }), [reconnectToken, status, subscribe, subscribeToComments])
 
   return (
-    <RealtimeContext.Provider value={value}>
+    <RealtimeContext.Provider value={contextValue}>
       {children}
     </RealtimeContext.Provider>
   )

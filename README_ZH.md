@@ -1,99 +1,127 @@
-![cover](img/img.png)
+<div align="center">
 
-<h1 align="center">Agentic SOC Platform</h1>
+![Agentic SOC Platform Cover](img/img.png)
 
-<p align="center">
-  <a href="https://asp.viperrtp.com/zh/asp/quick-start/deployment/">快速开始</a> ·
-  <a href="https://asp.viperrtp.com/zh/asp/overview/">了解产品</a> ·
-  <a href="https://asp.viperrtp.com/zh/asp/workspace/case/">工作台功能</a>
-</p>
+# 🛡️ Agentic SOC Platform (智能安全运营平台)
 
-<p align="center">
-    <a href="https://github.com/funnywolf/agentic-soc-platform/graphs/commit-activity" target="_blank">
-        <img alt="Commits last month" src="https://img.shields.io/github/commit-activity/m/funnywolf/agentic-soc-platform?labelColor=%20%2332b583&color=%20%2312b76a"></a>
-    <a href="https://github.com/funnywolf/agentic-soc-platform/" target="_blank">
-        <img alt="Issues closed" src="https://img.shields.io/github/issues-search?query=repo%3Afunnywolf%2Fagentic-soc-platform%20is%3Aclosed&label=issues%20closed&labelColor=%20%237d89b0&color=%20%235d6b98"></a>
-    <a href="https://github.com/funnywolf/agentic-soc-platform/releases" target="_blank">
-        <img alt="Release" src="https://img.shields.io/github/v/release/funnywolf/agentic-soc-platform?style=flat&label=Release&color=limegreen"></a>
-</p>
+**基于大语言模型（LLM）驱动的开源、自主化、Agent 为核心的安全运营与事件响应平台。**
 
-<p align="center">
-  <a href="./README.md"><img alt="README in English" src="https://img.shields.io/badge/English-d9d9d9"></a>
-  <a href="./README_ZH.md"><img alt="简体中文版自述文件" src="https://img.shields.io/badge/简体中文-d9d9d9"></a>
-</p>
+[![Release](https://img.shields.io/github/v/release/funnywolf/agentic-soc-platform?style=flat-square&label=Release&color=12b76a)](https://github.com/funnywolf/agentic-soc-platform/releases)
+[![Commit Activity](https://img.shields.io/github/commit-activity/m/funnywolf/agentic-soc-platform?style=flat-square&label=Activity&color=32b583)](https://github.com/funnywolf/agentic-soc-platform/graphs/commit-activity)
+[![Issues Closed](https://img.shields.io/github/issues-search?query=repo%3Afunnywolf%2Fagentic-soc-platform%20is%3Aclosed&label=Issues%20Resolved&style=flat-square&color=5d6b98)](https://github.com/funnywolf/agentic-soc-platform/issues)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-**Agentic SOC Platform** 是一个开源的安全运营平台,以 Agentic AI 为核心,让 Agent 主动参与分诊、调查、富化和知识沉淀,帮助安全团队从告警疲劳走向 AI 辅助决策.
+[English](./README.md) • [简体中文](./README_ZH.md) • [官方文档](https://asp.viperrtp.com/zh/asp/overview/) • [快速开始](https://asp.viperrtp.com/zh/asp/quick-start/deployment/)
+
+</div>
 
 ---
 
-### 告警洪水,收敛成可处置案件
+## 💡 平台简介
 
-Module 流式消费 SIEM / Webhook 告警,提取 IOC、关联聚合并生成 Case、Alert、Artifact,让千万级日志最终收敛到可处置的少量案件.
+**Agentic SOC Platform (ASP)** 致力于弥合海量安全告警与自主响应处置之间的鸿沟。通过将确定性的 SOAR 自动化剧本与大模型驱动的推理决策引擎结合，ASP 帮助安全团队从告警疲劳走向 AI 辅助高效决策。
 
-![告警洪水,收敛成可处置案件](img/img_1.png)
-
-### AI 秒级生成调查报告
-
-把数小时的人工梳理压缩成秒级输出,自动给出严重性、置信度、影响、优先级、判定和结构化调查报告.
-
-![AI 秒级生成调查报告](img/img_2.png)
-
-### 一键触发,复杂调查自动推进
-
-围绕 Case 启动 LLM 调查、知识提取、威胁情报富化和 CMDB 富化,把传统 SOAR 流程和 AI 分析编排到同一套 Playbook 中.
-
-![一键触发,复杂调查自动推进](img/img_3.png)
-
-### Harness Agent 深度进入安全运营
-
-通过 CLI 和插件向 ClaudeCode / Codex / OpenCode 等 Harness Agent 暴露 ASP 能力,让 Agent 能直接操作 Case、搜索日志、查询威胁情报、编写模块和剧本.
-
-![Harness Agent 深度进入安全运营](img/img_6.png)
-
-### 多 SIEM 接入,统一调查入口
-
-支持 Splunk、ELK 配置、统一日志检索和 Webhook 告警接入,让 LLM、Agent 和分析师使用同一套安全上下文.
-
-![多 SIEM 接入,统一调查入口](img/img_4.png)
-
-### 威胁情报自动富化
-
-围绕 IOC 和 Artifact 自动补全声誉、脉冲、资产、身份和历史上下文,让每个可疑实体都带着判断依据出现.
-
-![威胁情报自动富化](img/img_5.png)
-
-### 知识持续积累,越用越智能
-
-从已关闭 Case 的调查记录、处置过程和讨论中提取可复用知识,让组织经验随每一次响应持续增长.
-
-![知识持续积累](img/img_7.png)
-
-### 协作、审计和访问控制内置
-
-本地/LDAP 登录、用户角色、API Key、Inbox 通知和 Audit Log 形成基础治理能力,安全运营不再依赖零散工具.
-
-![协作、审计和访问控制内置](img/img_9.png)
-
-### 低成本适配,高灵活定制
-
-用 Python 自定义 Module 适配新的 SIEM 规则和告警源,用 Playbook 编排 LLM 分析与自动化动作,让平台按你的安全场景生长.
-
-![低成本适配,高灵活定制](img/img_10.png)
-
-### 开源、私有化、Python & Typescript
-
-MIT 开源许可证,支持完全本地化部署,安全数据不出内网,后端、前端和扩展脚本都清晰可控.
-
-![开源私有化](img/img_8.png)
+- **告警收敛与关联**：流式消费 SIEM 日志与 Webhook 告警，自动提取 IOC 并聚合为可处置案件（Case）。
+- **AI 研判与分析**：秒级自动生成包含严重性、置信度、受影响资产与应对建议的结构化调查报告。
+- **多 SIEM 接入**：原生支持 Splunk、ElasticSearch 以及通用 Webhook 入口。
+- **Harness Agent 集成**：提供内置 CLI 工具与 API 网关，无缝集成 Claude Code、Codex 等 AI 智能体。
+- **知识库持续沉淀**：从闭环案件中自动萃取处置经验，持续丰富企业级安全知识库。
 
 ---
 
-## 官方网站
+## 🏛️ 平台架构图
 
-[https://asp.viperrtp.com/zh/](https://asp.viperrtp.com/zh/)
+```mermaid
+graph TD
+    subgraph 接入层 (Ingestion)
+        A1[Splunk SIEM] -->|Search API| B[ASP 告警接入引擎]
+        A2[Elasticsearch Logstack] -->|Query Engine| B
+        A3[Custom Webhooks] -->|REST Ingest| B
+    end
 
-## 404 星链计划
+    subgraph 核心引擎层 (Core Engine)
+        B --> C{告警关联与 IOC 提取}
+        C --> D[案件管理引擎 (Case Engine)]
+        D --> E[Playbook 剧本执行器]
+        E --> F[威胁情报与 CMDB 富化]
+        E --> G[LLM Agent 研判引擎]
+    end
 
-<img src="./img/logo.png" width="30%">
+    subgraph 运营与交互层 (Operations & Interface)
+        G --> H[结构化调查报告]
+        G --> I[安全知识库沉淀]
+        D --> J[React + Ant Design 运营工作台]
+        G --> K[asp-cli 与 Agent API 网关]
+    end
+```
 
-Agentic SOC Platform 现已加入 [404 星链计划](https://github.com/knownsec/404StarLink)。
+---
+
+## 🚀 核心功能特性
+
+### 1. 告警洪水收敛
+通过 IOC 提取、时间关联与资产边界聚拢，将海量原始日志收敛为极少数可处置的真实案件。
+
+### 2. AI 研判与分钟级调查
+告别繁琐的人工日志梳理，大模型引擎自动研判事件严重程度、置信度与潜在攻击路径。
+
+### 3. SOAR 自动化剧本
+在统一剧本中结合 Python 自动化模块与 LLM 推理步骤，灵活编排复杂响应流程。
+
+### 4. 知识沉淀与越用越聪明
+从闭环案件处置记录与研判讨论中自动萃取可复用规则与处置指引。
+
+### 5. 完善的审计与治理
+内置 RBAC 权限控制、LDAP 统一认证、API Key 管理、全量审计日志与 WebSocket 实时消息通知。
+
+---
+
+## 📁 目录结构概览
+
+```
+.
+├── backend/            # Django 6.0 REST API、WebSocket 及 AI 研判后端
+├── frontend/           # React 19 + Vite + Ant Design 安全运营工作台
+├── cli/                # `asp-cli` 命令行工具 (Typer + Rich)
+├── deploy/             # Docker Compose 生产部署包
+├── development/        # 本地开发依赖环境 (PostgreSQL 17, Redis, RustFS S3)
+├── docs/               # 系统架构说明、开发指南与发布手册
+├── asp-doc/            # VitePress 文档 Portal (Git 子模块)
+└── asp-marketplace/    # Claude Code 插件代码 (Git 子模块)
+```
+
+详细的模块与目录说明请参见 [docs/project-structure.md](./docs/project-structure.md)。
+
+---
+
+## 🛠️ 本地快速开发
+
+### 1. 启动基础设施
+```bash
+cd development/docker
+docker compose up -d
+```
+
+### 2. 启动 Backend 服务
+```bash
+cd ../../backend
+uv sync
+.venv/Scripts/python.exe manage.py migrate
+.venv/Scripts/python.exe manage.py runserver 0.0.0.0:8000
+```
+
+### 3. 启动 Frontend 服务
+```bash
+cd ../frontend
+pnpm install
+pnpm dev
+```
+
+访问 `http://localhost:5173`。默认初始账号/密码：`admin` / `admin`。
+
+---
+
+## 📄 许可证
+
+本项目基于 MIT 许可证开源。详见 `LICENSE` 文件。
+

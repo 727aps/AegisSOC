@@ -16,7 +16,8 @@ import {useAuthStore} from './stores/auth'
 import {hasPermission, type PermissionKey} from './utils/permissions'
 import {getMe} from './api/auth'
 import {buildLoginRedirectPath} from './utils/authRedirect'
-import {RealtimeProvider} from './realtime'
+import {RealtimeProvider} from './providers/RealtimeProvider'
+
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const location = useLocation()

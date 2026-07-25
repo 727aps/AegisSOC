@@ -1,6 +1,6 @@
 import {createContext, useContext} from 'react'
-import type {InboxMessage} from './api/inbox'
-import type {RecordComment} from './api/comments'
+import type {InboxMessage} from '../api/inbox'
+import type {RecordComment} from '../api/comments'
 
 export type RealtimeStatus = 'disconnected' | 'connecting' | 'connected'
 

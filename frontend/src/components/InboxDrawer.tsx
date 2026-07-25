@@ -22,7 +22,8 @@ import MessageAttachments from './MessageAttachments'
 import MessageComposer from './MessageComposer'
 import UserAvatar from './UserAvatar'
 import {tabularNumbersStyle, typography} from '../utils/typography'
-import {useRealtime} from '../realtimeContext'
+import {useRealtime} from '../contexts/realtimeContext'
+
 
 dayjs.extend(relativeTime)
 
